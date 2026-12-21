@@ -1,0 +1,10 @@
+{
+  "total_seconds": 120.0,
+  "clip_counts": [1, 2, 4],
+  "selections_per_condition": 20,
+  "seed": 20261119,
+  "duration_policy": "fixed_windows_matched_usable",
+  "temporal_policy": "stratified_relative_window_start",
+  "promises_cv": "temporal_halves_within_clip",
+  "prune_completed_selection": true
+}

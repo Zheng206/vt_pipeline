@@ -1,0 +1,5 @@
+participant_id,session,run,partition,role,start_index,stop_index
+*,ses-01,01,movie01,calibration,0,
+*,ses-01,02,movie02,calibration,0,
+*,ses-01,03,movie03,checking,0,
+*,ses-01,04,movie04,checking,0,

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vt-clip-pipeline"
+version = "1.0.0"
+description = "Frozen reviewed VT vertex clip nuisance and functional alignment validation workflow"
+requires-python = ">=3.10"
+# Use the separate verified requirements files. Two environments intentionally
+# retain the project's different NumPy/Python versions for main and official SRM.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vtclip*"]

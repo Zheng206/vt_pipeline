@@ -1,0 +1,9 @@
+# Observed via installed distribution metadata, Python 3.10.7, macOS arm64.
+# MPI shared library must be provided separately; no fake/local SRM implementation.
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.2.3
+brainiak==0.12
+mpi4py==4.1.2
+scikit-learn==1.5.2
+threadpoolctl==3.7.0

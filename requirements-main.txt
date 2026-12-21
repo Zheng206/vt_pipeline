@@ -1,0 +1,10 @@
+# Observed via installed distribution metadata, Python 3.13.2, macOS arm64.
+# These are verified local versions, not a claim that a fresh installation was tested.
+numpy==2.5.4
+scipy==1.18.1
+pandas==3.1.0
+nibabel==5.4.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+threadpoolctl==3.7.0
+reportlab==5.1.0

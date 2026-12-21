@@ -1,0 +1,19 @@
+{
+  "source_run": "outputs/cohort80_qc_v1",
+  "validation_tag": "validation_bsc32",
+  "expected_references": 40,
+  "expected_validation": 20,
+  "expected_final_test": 20,
+  "expected_calibration_clips": 8,
+  "hemispheres": ["L", "R"],
+  "diagnostic_strength": 0.001,
+  "strength_grid": [0.0, 0.0001, 0.0003, 0.001, 0.003, 0.01],
+  "max_iterations": 60,
+  "tolerance": 0.001,
+  "relative_tolerance": null,
+  "mapping_tolerance": null,
+  "require_convergence": true,
+  "checkpoint_interval": 5,
+  "historical_diagnosis": "outputs/cohort80_promises_convergence_v2/diagnosis",
+  "resume_directory": null
+}

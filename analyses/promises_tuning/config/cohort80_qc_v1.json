@@ -1,0 +1,17 @@
+{
+  "source_run": "outputs/cohort80_qc_v1",
+  "validation_tag": "validation_bsc32",
+  "expected_references": 40,
+  "expected_validation": 20,
+  "expected_final_test": 20,
+  "expected_calibration_clips": 8,
+  "hemispheres": ["L", "R"],
+  "strength_grid": [0.0, 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3],
+  "cv_query_references": 4,
+  "max_iterations": 100,
+  "tolerance": 0.001,
+  "relative_tolerance": 0.001,
+  "mapping_tolerance": null,
+  "minimum_fold_frames": 4,
+  "require_convergence": true
+}

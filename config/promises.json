@@ -1,0 +1,94 @@
+{
+  "nuisance_config": "${run_root}/config/nuisance.json",
+  "cohort": "config/inputs/alignment_participants.csv",
+  "movie_segments": "config/inputs/movie_segments.csv",
+  "movie_derivatives": "${derivatives_root}",
+  "movie_events": "${events_root}",
+  "movie_session": "ses-01",
+  "training_runs": [
+    "01",
+    "02"
+  ],
+  "evaluation_runs": [
+    "03",
+    "04"
+  ],
+  "lag_seconds": 4.6,
+  "conditions": [
+    "denoised"
+  ],
+  "methods": [
+    "GPA",
+    "HA",
+    "HA_rigid",
+    "SRM_K10",
+    "SRM_K20",
+    "SRM_K40",
+    "SRM_K80",
+    "SRM_K120",
+    "ProMises"
+  ],
+  "srm_dimensions": [
+    10,
+    20,
+    40,
+    80,
+    120
+  ],
+  "gpa_iterations": 6,
+  "srm_iterations": 10,
+  "bootstrap_draws": 10000,
+  "seed": 42,
+  "feature_eligibility": "Retain every represented DK-defined anatomical VT adaptation vertex. Constant/invalid training features abort; no vertex dropping.",
+  "training_mask": "Intersection of calibration QC flags across reference40 + validation20 only. Final-test responses and QC arrays are excluded. No checking responses enter normalization/reference fitting.",
+  "evaluation_mask": "All fixed reference participants plus query valid at a time; identical paired masks within each hemisphere/method.",
+  "feature_scaling": "Per-participant mean/SD from common valid calibration observations for that fraction only; apply unchanged to held-out movies and beta contrast scaling.",
+  "inference": "Roles reference40/validation20/final-test20. Only reference/validation participants processed; no final-test response read, normalization, mapping or scoring.",
+  "schema_version": 1,
+  "analysis_split": "config/inputs/analysis_split.csv",
+  "selection_metadata": "config/inputs/selection_metadata.json",
+  "preprocessed_root": "${run_root}/nuisance",
+  "cache_dir": "${run_root}/cache",
+  "output_dir": "${run_root}/promises",
+  "calibration_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "hemisphere_alignment": "separate",
+  "evaluation_role": "checking",
+  "participant_scope": "reference_validation_only",
+  "preprocessing_cohort": "config/inputs/reference_validation.csv",
+  "bsc_min_references": 32,
+  "promises": {
+    "parent_configuration": "${run_root}/config/base.json",
+    "output_dir": "${run_root}/promises",
+    "upstream_receipt": "resources/promises_reference_v1/receipt.json",
+    "upstream_commit": "1ffbb8ce2c09338f5f1ca26ea59f6f9b2523441f",
+    "distance_scale_mm": 5.0,
+    "geometry_subject": "sub-0015",
+    "strength_grid": [
+      0.0,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "cv_query_references": 4,
+    "max_iterations": 6,
+    "tolerance": 0.001,
+    "scaling": false,
+    "reflection": true,
+    "surfaces": {
+      "L": {
+        "path": "resources/spatial_prior/L.midthickness.surf.gii",
+        "topology_reference": "resources/vt_dk_fsLR32k_v1/source/hcp/fs_LR-deformed_to-fsaverage.L.sphere.32k_fs_LR.surf.gii",
+        "source_dataset": "OpenNeuro ds007070 fMRIPrep 25.1.4, existing local registered fsLR32k derivative; subject outside current 50-person cohort"
+      },
+      "R": {
+        "path": "resources/spatial_prior/R.midthickness.surf.gii",
+        "topology_reference": "resources/vt_dk_fsLR32k_v1/source/hcp/fs_LR-deformed_to-fsaverage.R.sphere.32k_fs_LR.surf.gii",
+        "source_dataset": "OpenNeuro ds007070 fMRIPrep 25.1.4, existing local registered fsLR32k derivative; subject outside current 50-person cohort"
+      }
+    }
+  }
+}

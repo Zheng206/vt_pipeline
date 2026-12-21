@@ -1,0 +1,86 @@
+# Study settings: the ONE file to edit.
+#
+# After editing this file (or config/participants.csv), regenerate the files the
+# pipeline actually reads, then rerun from stage 01:
+#
+#   vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/make_configs.py
+#
+# make_configs.py writes:
+#   config/nuisance.json, config/base.json, config/promises.json
+#   config/inputs/analysis_split.csv, alignment_participants.csv,
+#   config/inputs/reference_validation.csv, selection_metadata.json,
+#   config/inputs/acquisition_partitions.csv
+#
+# Do not edit those generated files by hand; your changes would be overwritten.
+# config/inputs/movie_segments.csv (the 14-clip stimulus grid) is not generated:
+# it describes the movies, not the cohort, so it does not change with cohort size.
+#
+# Paths are relative to the vt_clip_pipeline/ folder. ${run_root},
+# ${derivatives_root} and ${events_root} are filled in by stage 01.
+# The values below reproduce the original frozen analysis.
+
+[cohort]
+# One row per participant: participant_id,split_role
+# split_role is reference, validation or final_test.
+# Create or change it by hand, or with scripts/make_split.py.
+participants = "config/participants.csv"
+session = "ses-01"
+# Written into selection_metadata.json as a record of how the split was made.
+created_at = "2026-11-22"
+candidate_source = "plans/cohort80_qc_v1/config.json:selected_eligible_ids"
+seed = 20261122
+selection_policy = "Keep the existing 50-participant roles; fixed-seed random assignment of 30 additional cohort80_qc_v1 participants into 40 reference / 20 validation / 20 final-test groups; no outcome-based selection."
+
+[runs]
+# Runs 01-02 calibrate (fit alignment); runs 03-04 test on unseen movies.
+# The fitting code assumes exactly this layout.
+training = ["01", "02"]
+evaluation = ["03", "04"]
+
+[nuisance]
+# Per-clip nuisance regression (stage 02).
+fd_mm = 0.5                     # censor frames with framewise displacement above this
+non_steady_state = true         # censor fMRIPrep non-steady-state frames
+censor_before = 0               # also censor this many frames before a censored frame
+censor_after = 0                # ... and after
+high_pass_hz = 0.008            # clip-local DCT drift cutoff
+motion_derivatives = true       # 6 motion params + derivatives + squares = 24 columns
+motion_squares = true
+minimum_residual_df = 30        # clips with fewer residual df are marked unusable
+maximum_condition_number = 1e8
+event_time_offset_seconds = 0.0
+chunk_frames = 32               # CIFTI frames read at a time (memory only)
+# The CIFTI that defines the VT vertex order. Must exist under derivatives_root.
+reference_participant = "sub-0002"
+reference_run = "01"
+reference_acq = "mb8"
+mask = "resources/vt_dk_fsLR32k_v1/build/vt_dk_anatomical.dscalar.nii"
+mask_provenance = "resources/vt_dk_fsLR32k_v1/build/provenance.reviewed.json"
+
+[alignment]
+# Stage 05 (fitting) and 06 (evaluation).
+lag_seconds = 4.6               # BOLD lag applied when sampling movie time
+calibration_fractions = [0.25, 0.5, 1.0]
+methods = ["GPA", "HA", "HA_rigid", "SRM_K10", "SRM_K20", "SRM_K40", "SRM_K80", "SRM_K120"]
+srm_dimensions = [10, 20, 40, 80, 120]   # must match the SRM_K* methods above
+gpa_iterations = 6
+srm_iterations = 10
+bootstrap_draws = 10000
+seed = 42
+
+[evaluation]
+# Default for --bsc-min-references: at each frame, at least this many references
+# must be present. The default 32 is 80% of 40 references.
+bsc_min_references = 32
+
+[promises]
+distance_scale_mm = 5.0
+strength_grid = [0.0, 0.001, 0.01, 0.1]
+cv_query_references = 4         # last N references act as queries in the prior-strength CV
+max_iterations = 6
+tolerance = 0.001
+# Anatomy for the spatial prior. This participant must NOT be in participants.csv.
+geometry_subject = "sub-0015"
+surface_L = "resources/spatial_prior/L.midthickness.surf.gii"
+surface_R = "resources/spatial_prior/R.midthickness.surf.gii"
+surface_source = "OpenNeuro ds007070 fMRIPrep 25.1.4, existing local registered fsLR32k derivative; subject outside current 50-person cohort"

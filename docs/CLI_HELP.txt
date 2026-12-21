@@ -1,0 +1,335 @@
+===== scripts/pipeline.py --help
+usage: pipeline.py [-h] [--run RUN] [--inputs INPUTS]
+                   [--participant PARTICIPANT] [--runs RUNS [RUNS ...]]
+                   [--qc-participant QC_PARTICIPANT] [--qc-run QC_RUN]
+                   [--fraction FRACTION] [--split {validation}]
+                   [--bsc-min-references BSC_MIN_REFERENCES]
+                   [--output-tag OUTPUT_TAG]
+                   [--action {prepare,native,srm,promises,all}]
+                   [--start {01,02,03,04,05,06,07}]
+                   [--stop {01,02,03,04,05,06,07}]
+                   {01,02,03,04,05,06,07,run-all}
+
+Seven stages. Each can be run on its own, in order, and each overwrites its
+own previous output. --help imports only the standard library.
+
+positional arguments:
+  {01,02,03,04,05,06,07,run-all}
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Run name; outputs go to outputs/<run>/
+  --inputs INPUTS       Stage 01: input-path JSON (default
+                        config/inputs.local.json)
+  --participant PARTICIPANT
+                        Stage 01: process one reference/validation participant
+                        only (smoke test)
+  --runs RUNS [RUNS ...]
+                        Stage 01: acquisition runs (default 01 02 03 04)
+  --qc-participant QC_PARTICIPANT
+                        Stage 04 participant (default: first participant of
+                        the run)
+  --qc-run QC_RUN       Stage 04 acquisition run
+  --fraction FRACTION   Stages 05-07: calibration fraction (0.25, 0.5, 1) or
+                        'all' (default 1)
+  --split {validation}
+  --bsc-min-references BSC_MIN_REFERENCES
+                        Stages 06/07: minimum references present per frame
+                        (default: bsc_min_references in config/base.json)
+  --output-tag OUTPUT_TAG
+                        Stages 06/07: name of the validation output folder
+                        (default bsc<min refs>)
+  --action {prepare,native,srm,promises,all}
+                        Stage 05 sub-step (default: all four in order)
+  --start {01,02,03,04,05,06,07}
+                        run-all: first stage
+  --stop {01,02,03,04,05,06,07}
+                        run-all: last stage
+
+===== scripts/01_preflight.py --help
+usage: 01_preflight.py [-h] [--run RUN] [--inputs INPUTS]
+                       [--participant PARTICIPANT] [--runs RUNS [RUNS ...]]
+                       [--qc-participant QC_PARTICIPANT] [--qc-run QC_RUN]
+                       [--fraction FRACTION] [--split {validation}]
+                       [--bsc-min-references BSC_MIN_REFERENCES]
+                       [--output-tag OUTPUT_TAG]
+                       [--action {prepare,native,srm,promises,all}]
+                       [--start {01,02,03,04,05,06,07}]
+                       [--stop {01,02,03,04,05,06,07}]
+
+Input check and run setup
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Run name; outputs go to outputs/<run>/
+  --inputs INPUTS       Stage 01: input-path JSON (default
+                        config/inputs.local.json)
+  --participant PARTICIPANT
+                        Stage 01: process one reference/validation participant
+                        only (smoke test)
+  --runs RUNS [RUNS ...]
+                        Stage 01: acquisition runs (default 01 02 03 04)
+  --qc-participant QC_PARTICIPANT
+                        Stage 04 participant (default: first participant of
+                        the run)
+  --qc-run QC_RUN       Stage 04 acquisition run
+  --fraction FRACTION   Stages 05-07: calibration fraction (0.25, 0.5, 1) or
+                        'all' (default 1)
+  --split {validation}
+  --bsc-min-references BSC_MIN_REFERENCES
+                        Stages 06/07: minimum references present per frame
+                        (default: bsc_min_references in config/base.json)
+  --output-tag OUTPUT_TAG
+                        Stages 06/07: name of the validation output folder
+                        (default bsc<min refs>)
+  --action {prepare,native,srm,promises,all}
+                        Stage 05 sub-step (default: all four in order)
+  --start {01,02,03,04,05,06,07}
+                        run-all: first stage
+  --stop {01,02,03,04,05,06,07}
+                        run-all: last stage
+
+===== scripts/05_fit.py --help
+usage: 05_fit.py [-h] [--run RUN] [--inputs INPUTS]
+                 [--participant PARTICIPANT] [--runs RUNS [RUNS ...]]
+                 [--qc-participant QC_PARTICIPANT] [--qc-run QC_RUN]
+                 [--fraction FRACTION] [--split {validation}]
+                 [--bsc-min-references BSC_MIN_REFERENCES]
+                 [--output-tag OUTPUT_TAG]
+                 [--action {prepare,native,srm,promises,all}]
+                 [--start {01,02,03,04,05,06,07}]
+                 [--stop {01,02,03,04,05,06,07}]
+
+Calibration caches and alignment fitting
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Run name; outputs go to outputs/<run>/
+  --inputs INPUTS       Stage 01: input-path JSON (default
+                        config/inputs.local.json)
+  --participant PARTICIPANT
+                        Stage 01: process one reference/validation participant
+                        only (smoke test)
+  --runs RUNS [RUNS ...]
+                        Stage 01: acquisition runs (default 01 02 03 04)
+  --qc-participant QC_PARTICIPANT
+                        Stage 04 participant (default: first participant of
+                        the run)
+  --qc-run QC_RUN       Stage 04 acquisition run
+  --fraction FRACTION   Stages 05-07: calibration fraction (0.25, 0.5, 1) or
+                        'all' (default 1)
+  --split {validation}
+  --bsc-min-references BSC_MIN_REFERENCES
+                        Stages 06/07: minimum references present per frame
+                        (default: bsc_min_references in config/base.json)
+  --output-tag OUTPUT_TAG
+                        Stages 06/07: name of the validation output folder
+                        (default bsc<min refs>)
+  --action {prepare,native,srm,promises,all}
+                        Stage 05 sub-step (default: all four in order)
+  --start {01,02,03,04,05,06,07}
+                        run-all: first stage
+  --stop {01,02,03,04,05,06,07}
+                        run-all: last stage
+
+===== scripts/06_validation.py --help
+usage: 06_validation.py [-h] [--run RUN] [--inputs INPUTS]
+                        [--participant PARTICIPANT] [--runs RUNS [RUNS ...]]
+                        [--qc-participant QC_PARTICIPANT] [--qc-run QC_RUN]
+                        [--fraction FRACTION] [--split {validation}]
+                        [--bsc-min-references BSC_MIN_REFERENCES]
+                        [--output-tag OUTPUT_TAG]
+                        [--action {prepare,native,srm,promises,all}]
+                        [--start {01,02,03,04,05,06,07}]
+                        [--stop {01,02,03,04,05,06,07}]
+
+Validation evaluation
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Run name; outputs go to outputs/<run>/
+  --inputs INPUTS       Stage 01: input-path JSON (default
+                        config/inputs.local.json)
+  --participant PARTICIPANT
+                        Stage 01: process one reference/validation participant
+                        only (smoke test)
+  --runs RUNS [RUNS ...]
+                        Stage 01: acquisition runs (default 01 02 03 04)
+  --qc-participant QC_PARTICIPANT
+                        Stage 04 participant (default: first participant of
+                        the run)
+  --qc-run QC_RUN       Stage 04 acquisition run
+  --fraction FRACTION   Stages 05-07: calibration fraction (0.25, 0.5, 1) or
+                        'all' (default 1)
+  --split {validation}
+  --bsc-min-references BSC_MIN_REFERENCES
+                        Stages 06/07: minimum references present per frame
+                        (default: bsc_min_references in config/base.json)
+  --output-tag OUTPUT_TAG
+                        Stages 06/07: name of the validation output folder
+                        (default bsc<min refs>)
+  --action {prepare,native,srm,promises,all}
+                        Stage 05 sub-step (default: all four in order)
+  --start {01,02,03,04,05,06,07}
+                        run-all: first stage
+  --stop {01,02,03,04,05,06,07}
+                        run-all: last stage
+
+===== scripts/07_report.py --help
+usage: 07_report.py [-h] [--run RUN] [--inputs INPUTS]
+                    [--participant PARTICIPANT] [--runs RUNS [RUNS ...]]
+                    [--qc-participant QC_PARTICIPANT] [--qc-run QC_RUN]
+                    [--fraction FRACTION] [--split {validation}]
+                    [--bsc-min-references BSC_MIN_REFERENCES]
+                    [--output-tag OUTPUT_TAG]
+                    [--action {prepare,native,srm,promises,all}]
+                    [--start {01,02,03,04,05,06,07}]
+                    [--stop {01,02,03,04,05,06,07}]
+
+Comparison figures and summary report
+
+options:
+  -h, --help            show this help message and exit
+  --run RUN             Run name; outputs go to outputs/<run>/
+  --inputs INPUTS       Stage 01: input-path JSON (default
+                        config/inputs.local.json)
+  --participant PARTICIPANT
+                        Stage 01: process one reference/validation participant
+                        only (smoke test)
+  --runs RUNS [RUNS ...]
+                        Stage 01: acquisition runs (default 01 02 03 04)
+  --qc-participant QC_PARTICIPANT
+                        Stage 04 participant (default: first participant of
+                        the run)
+  --qc-run QC_RUN       Stage 04 acquisition run
+  --fraction FRACTION   Stages 05-07: calibration fraction (0.25, 0.5, 1) or
+                        'all' (default 1)
+  --split {validation}
+  --bsc-min-references BSC_MIN_REFERENCES
+                        Stages 06/07: minimum references present per frame
+                        (default: bsc_min_references in config/base.json)
+  --output-tag OUTPUT_TAG
+                        Stages 06/07: name of the validation output folder
+                        (default bsc<min refs>)
+  --action {prepare,native,srm,promises,all}
+                        Stage 05 sub-step (default: all four in order)
+  --start {01,02,03,04,05,06,07}
+                        run-all: first stage
+  --stop {01,02,03,04,05,06,07}
+                        run-all: last stage
+
+===== scripts/configure_inputs.py --help
+usage: configure_inputs.py [-h] --derivatives-root DERIVATIVES_ROOT
+                           --events-root EVENTS_ROOT [--srm-python SRM_PYTHON]
+                           [--output OUTPUT]
+
+Write config/inputs.local.json: where your fMRIPrep and events folders are.
+Relative paths are taken relative to the vt_clip_pipeline/ folder. Running it
+again overwrites the file. It never downloads or processes data.
+
+options:
+  -h, --help            show this help message and exit
+  --derivatives-root DERIVATIVES_ROOT
+                        fMRIPrep output folder (has dataset_description.json
+                        and sub-*/)
+  --events-root EVENTS_ROOT
+                        Raw BIDS folder with sub-*/ses-01/func/*_events.tsv
+  --srm-python SRM_PYTHON
+  --output OUTPUT
+
+===== scripts/make_configs.py --help
+usage: make_configs.py [-h] [--study STUDY]
+
+Generate the pipeline's configuration files from config/study.toml and
+config/participants.csv.
+
+Writes (overwriting):
+  config/nuisance.json, config/base.json, config/promises.json
+  config/inputs/analysis_split.csv
+  config/inputs/alignment_participants.csv
+  config/inputs/reference_validation.csv
+  config/inputs/selection_metadata.json
+  config/inputs/acquisition_partitions.csv
+
+Run it after editing study.toml or participants.csv, then rerun from stage 01.
+Uses only the Python standard library (Python 3.11+ for tomllib).
+
+options:
+  -h, --help     show this help message and exit
+  --study STUDY  settings file (relative to vt_clip_pipeline/)
+
+===== scripts/make_split.py --help
+usage: make_split.py [-h] --candidates CANDIDATES --n-reference N_REFERENCE
+                     --n-validation N_VALIDATION [--n-final-test N_FINAL_TEST]
+                     --seed SEED [--keep KEEP] [--output OUTPUT]
+
+Assign participants to reference / validation / final_test groups and write
+config/participants.csv.
+
+Two modes:
+  * Fresh random split (default): shuffle all candidates with --seed.
+  * Keep existing roles (--keep config/participants.csv): participants already
+    in that file keep their role; only new candidates are shuffled into the
+    remaining slots.
+
+Candidates come from a text file (one participant ID per line) or a CSV with a
+participant_id column, e.g. the ready_participants.txt written by
+scripts/find_participants.py.
+
+Example (expand to 100 while keeping the current 50 roles):
+  python scripts/make_split.py --candidates ready_participants.txt \
+      --n-reference 40 --n-validation 30 --keep config/participants.csv --seed 2027
+
+Afterwards update [cohort] created_at / candidate_source / seed /
+selection_policy in config/study.toml, then run scripts/make_configs.py.
+Uses only the Python standard library.
+
+options:
+  -h, --help            show this help message and exit
+  --candidates CANDIDATES
+                        text file of IDs or CSV with participant_id
+  --n-reference N_REFERENCE
+  --n-validation N_VALIDATION
+  --n-final-test N_FINAL_TEST
+                        default: all remaining candidates
+  --seed SEED
+  --keep KEEP           existing participants.csv whose roles are kept
+  --output OUTPUT
+
+===== scripts/find_participants.py --help
+usage: find_participants.py [-h] --derivatives-root DERIVATIVES_ROOT
+                            --events-root EVENTS_ROOT [--session SESSION]
+                            [--deep] [--mriqc MRIQC]
+                            [--max-fd-mean MAX_FD_MEAN]
+                            [--output-dir OUTPUT_DIR]
+
+Scan your data folders and list which participants have everything the
+pipeline needs for runs 01-04 (fsLR CIFTI, sidecar, confounds, events).
+
+Writes (in --output-dir, default outputs/participant_scan/):
+  participant_runs.csv     one row per participant/run: ready or the problem
+  ready_participants.txt   participants with all four runs ready
+                           (input for scripts/make_split.py --candidates)
+
+--deep also opens each CIFTI header, confounds and events file with the same
+checks stage 01 uses (slower, but catches TR/row-count/event problems).
+--mriqc adds MRIQC fd_mean and tsnr per run from group_bold.tsv (reported only,
+unless you also set --max-fd-mean).
+
+Example on the cluster:
+  vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/find_participants.py \
+      --derivatives-root /dcs07/smart/data/SpatialTopology/ds005256-fmriprep \
+      --events-root /path/to/raw/ds005256 \
+      --mriqc /dcs07/smart/data/SpatialTopology/ds005256-mriqc/group_bold.tsv --deep
+
+options:
+  -h, --help            show this help message and exit
+  --derivatives-root DERIVATIVES_ROOT
+  --events-root EVENTS_ROOT
+  --session SESSION
+  --deep                open files with the stage-01 checks
+  --mriqc MRIQC         MRIQC group_bold.tsv
+  --max-fd-mean MAX_FD_MEAN
+                        exclude participants with any run fd_mean above this
+  --output-dir OUTPUT_DIR
+

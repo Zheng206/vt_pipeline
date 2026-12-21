@@ -1,0 +1,15 @@
+run,video,video_n,min_duration_s,sampled_TRs,first_sample_after_onset_s,last_sample_after_onset_s
+01,task-alignvideo/ses-01_run-01_order-01_content-idiots.mp4,1,51.832,99,4.6,49.68000000000001
+01,task-alignvideo/ses-01_run-01_order-02_content-wanderers.mp4,2,198.135,417,4.6,195.96
+01,task-alignvideo/ses-01_run-01_order-03_content-lioncubs.mp4,3,60.833,118,4.6,58.42
+01,task-alignvideo/ses-01_run-01_order-04_content-parkour.mp4,4,38.725,70,4.6,36.34
+02,task-alignvideo/ses-01_run-02_order-01_content-harrymetsally.mp4,1,154.992,323,4.6,152.72
+02,task-alignvideo/ses-01_run-02_order-02_content-HB.mp4,2,57.064,110,4.6,54.74
+02,task-alignvideo/ses-01_run-02_order-03_content-islamophobia.mp4,3,243.835,516,4.6,241.5
+02,task-alignvideo/ses-01_run-02_order-04_content-beachsunset.mp4,4,30.059,51,4.6,27.6
+03,task-alignvideo/ses-01_run-03_order-01_content-huggingpets.mp4,1,106.283,217,4.6,103.96
+03,task-alignvideo/ses-01_run-03_order-02_content-bestfriendsweating.mp4,2,59.151,115,4.6,57.040000000000006
+03,task-alignvideo/ses-01_run-03_order-03_content-cupstacking.mp4,3,20.879,32,4.6,18.86
+03,task-alignvideo/ses-01_run-03_order-04_content-dancewithdeath.mp4,4,136.648,283,4.6,134.32
+04,task-alignvideo/ses-01_run-04_order-01_content-beatbox.mp4,1,142.313,296,4.6,140.3
+04,task-alignvideo/ses-01_run-04_order-02_content-angrygrandpa.mp4,2,339.004,723,4.6,336.72

@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "motion": {
+    "derivatives": true,
+    "squares": true
+  },
+  "tissue": {
+    "strategy": "means",
+    "columns": [
+      "csf",
+      "white_matter"
+    ],
+    "acompcor_count": 5,
+    "acompcor_mask": "combined"
+  },
+  "drift": {
+    "strategy": "partition_dct",
+    "high_pass_hz": 0.008
+  },
+  "censor": {
+    "fd_mm": 0.5,
+    "std_dvars": null,
+    "use_motion_outlier_columns": false,
+    "non_steady_state": true,
+    "before": 0,
+    "after": 0
+  },
+  "global_signal": false,
+  "calibration_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "minimum_residual_df": 30,
+  "maximum_condition_number": 100000000.0,
+  "event_time_offset_seconds": 0.0,
+  "event_time_origin_assumption": "BIDS event onsets relative to first stored acquisition; CIFTI SeriesAxis is used without an HRF shift. Raw scanner/stimulus logs have not independently verified this origin.",
+  "input_history": {
+    "nuisance_regression": false,
+    "temporal_filter": false,
+    "standardization": false,
+    "evidence": "Direct fMRIPrep fsLR bold.dtseries input, not previously denoised, filtered or standardized."
+  },
+  "chunk_frames": 32,
+  "feature_extraction": {
+    "kind": "vt_vertices",
+    "mask": "resources/vt_dk_fsLR32k_v1/build/vt_dk_anatomical.dscalar.nii",
+    "reference_cifti": "${derivatives_root}/sub-0002/ses-01/func/sub-0002_ses-01_task-alignvideo_acq-mb8_run-01_space-fsLR_den-91k_bold.dtseries.nii",
+    "provenance": "resources/vt_dk_fsLR32k_v1/build/provenance.reviewed.json"
+  },
+  "fit_scope": "clip"
+}

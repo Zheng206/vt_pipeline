@@ -1,0 +1,18 @@
+{
+  "source_run": "outputs/cohort80_qc_v1",
+  "validation_tag": "validation_bsc32",
+  "expected_references": 40,
+  "expected_validation": 20,
+  "expected_final_test": 20,
+  "dimensions": [10, 20, 40, 80, 120],
+  "hemispheres": ["L", "R"],
+  "iterations": 50,
+  "checkpoint_iterations": [10, 20, 30, 50],
+  "evaluate_unconverged": true,
+  "seed": 42,
+  "relative_likelihood_tolerance": 0.0001,
+  "convergence_patience": 3,
+  "likelihood_decrease_tolerance": 0.0000001,
+  "anatomical_control_method": "ProMises",
+  "selection_rule": "mean_participant_mean_hemisphere_pooled_BSC_then_smallest_K"
+}

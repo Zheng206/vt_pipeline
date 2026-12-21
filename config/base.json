@@ -1,0 +1,62 @@
+{
+  "nuisance_config": "${run_root}/config/nuisance.json",
+  "cohort": "config/inputs/alignment_participants.csv",
+  "movie_segments": "config/inputs/movie_segments.csv",
+  "movie_derivatives": "${derivatives_root}",
+  "movie_events": "${events_root}",
+  "movie_session": "ses-01",
+  "training_runs": [
+    "01",
+    "02"
+  ],
+  "evaluation_runs": [
+    "03",
+    "04"
+  ],
+  "lag_seconds": 4.6,
+  "conditions": [
+    "denoised"
+  ],
+  "methods": [
+    "GPA",
+    "HA",
+    "HA_rigid",
+    "SRM_K10",
+    "SRM_K20",
+    "SRM_K40",
+    "SRM_K80",
+    "SRM_K120"
+  ],
+  "srm_dimensions": [
+    10,
+    20,
+    40,
+    80,
+    120
+  ],
+  "gpa_iterations": 6,
+  "srm_iterations": 10,
+  "bootstrap_draws": 10000,
+  "seed": 42,
+  "feature_eligibility": "Retain every represented DK-defined anatomical VT adaptation vertex. Constant/invalid training features abort; no vertex dropping.",
+  "training_mask": "Intersection of calibration QC flags across reference40 + validation20 only. Final-test responses and QC arrays are excluded. No checking responses enter normalization/reference fitting.",
+  "evaluation_mask": "All fixed reference participants plus query valid at a time; identical paired masks within each hemisphere/method.",
+  "feature_scaling": "Per-participant mean/SD from common valid calibration observations for that fraction only; apply unchanged to held-out movies and beta contrast scaling.",
+  "inference": "Roles reference40/validation20/final-test20. Only reference/validation participants processed; no final-test response read, normalization, mapping or scoring.",
+  "schema_version": 1,
+  "analysis_split": "config/inputs/analysis_split.csv",
+  "selection_metadata": "config/inputs/selection_metadata.json",
+  "preprocessed_root": "${run_root}/nuisance",
+  "cache_dir": "${run_root}/cache",
+  "output_dir": "${run_root}/base",
+  "calibration_fractions": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "hemisphere_alignment": "separate",
+  "evaluation_role": "checking",
+  "participant_scope": "reference_validation_only",
+  "preprocessing_cohort": "config/inputs/reference_validation.csv",
+  "bsc_min_references": 32
+}
