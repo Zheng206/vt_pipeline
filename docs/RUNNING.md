@@ -1,18 +1,18 @@
 # Running the pipeline
 
-> **GitHub staging notice:** This copy omits the resource payloads described in the original full-bundle instructions. The pipeline cannot run until authorized resources are restored under `resources/`; see [../resources/README.md](../resources/README.md). Commands below retain the original layout: run them from the parent directory of a folder named `vt_clip_pipeline`.
+> **GitHub staging notice:** This copy omits the resource payloads described in the original full-bundle instructions. The pipeline cannot run until authorized resources are restored under `resources/`; see [../resources/README.md](../resources/README.md). Commands below retain the original layout: run them from the parent directory of a folder named `vt_pipeline`.
 
-All commands are run from the folder that **contains** `vt_clip_pipeline/`
+All commands are run from the folder that **contains** `vt_pipeline/`
 (not from inside it). Two shorthands are used throughout:
 
 ```bash
-P=vt_clip_pipeline/.venv/bin/python
-S=vt_clip_pipeline/scripts
+P=vt_pipeline/.venv/bin/python
+S=vt_pipeline/scripts
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1   # the pipeline is single-threaded by design
 ```
 
 File paths given *to* the scripts (`--candidates`, `--keep`, `--study`,
-`--output-dir`, `--srm-python`) are relative to `vt_clip_pipeline/`, wherever
+`--output-dir`, `--srm-python`) are relative to `vt_pipeline/`, wherever
 you run the command from. Absolute paths always work.
 
 Contents:
@@ -34,20 +34,20 @@ Two Python environments are needed: the main one (Python 3.11+, tested with 3.13
 and one for BrainIAK's SRM (Python 3.10).
 
 ```bash
-python3.13 -m venv vt_clip_pipeline/.venv
-vt_clip_pipeline/.venv/bin/python -m pip install -r vt_clip_pipeline/requirements-main.txt
-vt_clip_pipeline/.venv/bin/python -m pip install --no-deps -e vt_clip_pipeline
+python3.13 -m venv vt_pipeline/.venv
+vt_pipeline/.venv/bin/python -m pip install -r vt_pipeline/requirements-main.txt
+vt_pipeline/.venv/bin/python -m pip install --no-deps -e vt_pipeline
 
-python3.10 -m venv vt_clip_pipeline/.venv-srm
-vt_clip_pipeline/.venv-srm/bin/python -m pip install -r vt_clip_pipeline/requirements-srm.txt
-vt_clip_pipeline/.venv-srm/bin/python -m pip install --no-deps -e vt_clip_pipeline
+python3.10 -m venv vt_pipeline/.venv-srm
+vt_pipeline/.venv-srm/bin/python -m pip install -r vt_pipeline/requirements-srm.txt
+vt_pipeline/.venv-srm/bin/python -m pip install --no-deps -e vt_pipeline
 ```
 
 - SRM needs an MPI library (`mpi4py` loads `libmpi` at run time). On a laptop,
   install one into the SRM environment:
   ```bash
-  vt_clip_pipeline/.venv-srm/bin/python -m pip install mpich
-  vt_clip_pipeline/.venv-srm/bin/python -c "from mpi4py import MPI; print(MPI.Get_library_version()[:30])"
+  vt_pipeline/.venv-srm/bin/python -m pip install mpich
+  vt_pipeline/.venv-srm/bin/python -c "from mpi4py import MPI; print(MPI.Get_library_version()[:30])"
   ```
   (`brew install open-mpi` also works on a Mac). On a cluster, `module load openmpi`
   (or similar) before installing the SRM requirements, or use `pip install mpich`.
@@ -108,7 +108,7 @@ must remain intact. Details and read-only audit/cleanup commands are in
 
 ## 4. Run each stage manually
 
-Every stage takes `--run NAME`. Outputs go to `vt_clip_pipeline/outputs/NAME/`.
+Every stage takes `--run NAME`. Outputs go to `vt_pipeline/outputs/NAME/`.
 Run the stages in order with the same name. Running a stage again **replaces
 that stage's previous output**.
 
@@ -287,7 +287,7 @@ What changes with more participants:
 
 ## 8. Running on a cluster
 
-- Put `vt_clip_pipeline/` on project or scratch storage, not your home folder: outputs live inside it.
+- Put `vt_pipeline/` on project or scratch storage, not your home folder: outputs live inside it.
 - Copy the code with git or `rsync --exclude '.venv*' --exclude 'outputs/*'`, then
   redo section 1 on the cluster. Environments and run folders do not transfer.
 - Each stage is a single process; there is no built-in parallelism. Run stage 01
@@ -303,10 +303,10 @@ SLURM template (one stage per job, or the whole chain with `run-all`):
 #SBATCH --cpus-per-task=1
 #SBATCH --output=logs/%x_%j.out
 
-cd /path/to/project                # the folder that contains vt_clip_pipeline/
+cd /path/to/project                # the folder that contains vt_pipeline/
 module load openmpi                # the same MPI module used when installing SRM
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/pipeline.py run-all --run cohort --start 02
+vt_pipeline/.venv/bin/python vt_pipeline/scripts/pipeline.py run-all --run cohort --start 02
 ```
 
 Rough timing from a synthetic test (8 participants, real movie lengths, one

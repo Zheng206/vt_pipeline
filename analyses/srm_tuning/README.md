@@ -6,9 +6,9 @@ The report-only command now writes **`report_gains.html`**, leaving the previous
 `report.html` and all result/configuration files unchanged:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/srm_tuning/scripts/run.py --report-only \
-  --output-dir vt_clip_pipeline/outputs/cohort80_srm_tuning_50iter_v2
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/srm_tuning/scripts/run.py --report-only \
+  --output-dir vt_pipeline/outputs/cohort80_srm_tuning_50iter_v2
 ```
 
 The main view contains only two figures (BSC and secondary Frobenius gains over
@@ -30,13 +30,13 @@ official initialization and updates, reference40, validation20, nuisance outputs
 calibration-only preprocessing, feature selection, PCA-K baselines and metric
 definitions are unchanged. The original ten-iteration config/results are preserved.
 
-From the directory containing `vt_clip_pipeline/`:
+From the directory containing `vt_pipeline/`:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/srm_tuning/scripts/run.py \
-  --config vt_clip_pipeline/analyses/srm_tuning/config/cohort80_50iter.json \
-  --output-dir vt_clip_pipeline/outputs/cohort80_srm_tuning_50iter_v2
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/srm_tuning/scripts/run.py \
+  --config vt_pipeline/analyses/srm_tuning/config/cohort80_50iter.json \
+  --output-dir vt_pipeline/outputs/cohort80_srm_tuning_50iter_v2
 ```
 
 These are also the defaults, so the command without either option is equivalent.
@@ -114,9 +114,9 @@ Outputs under `outputs/cohort80_srm_tuning_50iter_v2/`:
 Rebuild the report from compact files only:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/srm_tuning/scripts/run.py --report-only \
-  --output-dir vt_clip_pipeline/outputs/cohort80_srm_tuning_50iter_v2
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/srm_tuning/scripts/run.py --report-only \
+  --output-dir vt_pipeline/outputs/cohort80_srm_tuning_50iter_v2
 ```
 
 Final-test evaluation remains a separate future action. Keep reference40 fixed,
@@ -141,17 +141,17 @@ It reads only fraction-1 calibration caches and validation results/responses.
 Final-test participant metadata are counted to verify the split; their response,
 QC and result files are never opened. Historical outputs are read-only.
 
-From the directory containing `vt_clip_pipeline/`:
+From the directory containing `vt_pipeline/`:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/srm_tuning/scripts/run.py \
-  --config vt_clip_pipeline/analyses/srm_tuning/config/cohort80_qc_v1.json \
-  --output-dir vt_clip_pipeline/outputs/cohort80_srm_tuning_10iter_replay
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/srm_tuning/scripts/run.py \
+  --config vt_pipeline/analyses/srm_tuning/config/cohort80_qc_v1.json \
+  --output-dir vt_pipeline/outputs/cohort80_srm_tuning_10iter_replay
 ```
 
 The command uses the main Python environment for evaluation/reporting and the
-existing `vt_clip_pipeline/.venv-srm/bin/python` for official BrainIAK fitting.
+existing `vt_pipeline/.venv-srm/bin/python` for official BrainIAK fitting.
 Use `--srm-python /path/to/your/SRM/environment/bin/python` if needed.
 The worker uses `MPI.COMM_SELF` and limits numerical libraries to one thread.
 Nothing runs at import time, and implementation tests use synthetic arrays only.
@@ -219,10 +219,10 @@ validation performance. For example, after choosing a larger common cap, copy
 the provided JSON, change `iterations`, and run:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/srm_tuning/scripts/run.py \
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/srm_tuning/scripts/run.py \
   --config /path/to/new_srm_config.json \
-  --output-dir vt_clip_pipeline/outputs/cohort80_srm_tuning_v2
+  --output-dir vt_pipeline/outputs/cohort80_srm_tuning_v2
 ```
 
 Completed compact results are reused when rerunning the same command. Source,
@@ -232,7 +232,7 @@ there are no permanent imaging arrays or model-grid copies.
 
 ## Results and frozen configuration
 
-Historical output: `vt_clip_pipeline/outputs/cohort80_srm_tuning_v1/`.
+Historical output: `vt_pipeline/outputs/cohort80_srm_tuning_v1/`.
 The explicit reproduction command above uses a fresh `cohort80_srm_tuning_10iter_replay/`.
 
 - `report.html`: standalone inline-SVG K-versus-BSC and convergence figures,
@@ -253,9 +253,9 @@ The explicit reproduction command above uses a fresh `cohort80_srm_tuning_10iter
 Rebuild just the HTML from compact files:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/srm_tuning/scripts/run.py --report-only \
-  --output-dir vt_clip_pipeline/outputs/cohort80_srm_tuning_10iter_replay
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/srm_tuning/scripts/run.py --report-only \
+  --output-dir vt_pipeline/outputs/cohort80_srm_tuning_10iter_replay
 ```
 
 The configuration is ready to be consumed by a future **separate, independent
@@ -275,12 +275,12 @@ separate that contribution from incremental functional alignment benefit.
 
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-vt_clip_pipeline/.venv/bin/python -B -m unittest discover \
-  -s vt_clip_pipeline/analyses/srm_tuning/tests -p test_tuning.py
+vt_pipeline/.venv/bin/python -B -m unittest discover \
+  -s vt_pipeline/analyses/srm_tuning/tests -p test_tuning.py
 
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
-vt_clip_pipeline/.venv-srm/bin/python -B -m unittest discover \
-  -s vt_clip_pipeline/analyses/srm_tuning/tests -p test_worker.py
+vt_pipeline/.venv-srm/bin/python -B -m unittest discover \
+  -s vt_pipeline/analyses/srm_tuning/tests -p test_worker.py
 ```
 
 Tests cover exact agreement with official BrainIAK, seed reproducibility,

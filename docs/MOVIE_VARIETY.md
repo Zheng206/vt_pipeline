@@ -8,22 +8,22 @@ same unseen movies from runs 03–04. The seven stages, their defaults, and the
 calibration-fraction experiment are unchanged. Stages 01–03 must already be
 complete for the source run; stages 04–07 are not prerequisites.
 
-From the folder containing `vt_clip_pipeline/`, replace `cohort` with your
+From the folder containing `vt_pipeline/`, replace `cohort` with your
 existing source run name:
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 
 # Inspect feasibility only; reads existing training residuals and writes a plan.
-vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/movie_variety.py \
+vt_pipeline/.venv/bin/python vt_pipeline/scripts/movie_variety.py \
   --run cohort --action plan
 
 # Fit/evaluate the separate experiment, then create its standalone HTML report.
-vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/movie_variety.py \
+vt_pipeline/.venv/bin/python vt_pipeline/scripts/movie_variety.py \
   --run cohort --action run
 
 # Regenerate only the report from a completely finished experiment.
-vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/movie_variety.py \
+vt_pipeline/.venv/bin/python vt_pipeline/scripts/movie_variety.py \
   --run cohort --action report
 ```
 
@@ -48,9 +48,9 @@ It never automatically lowers the budget or drops a condition. You can explicitl
 choose a smaller budget, for example:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/movie_variety.py \
+vt_pipeline/.venv/bin/python vt_pipeline/scripts/movie_variety.py \
   --run cohort --seconds 60 --action plan
-vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/movie_variety.py \
+vt_pipeline/.venv/bin/python vt_pipeline/scripts/movie_variety.py \
   --run cohort --seconds 60 --action run
 ```
 
@@ -141,7 +141,7 @@ or fraction results.
 Lightweight synthetic tests (no real inputs or experiments):
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B -m unittest discover -s vt_clip_pipeline/tests -v
+vt_pipeline/.venv/bin/python -B -m unittest discover -s vt_pipeline/tests -v
 ```
 
 ## Storage-only controls

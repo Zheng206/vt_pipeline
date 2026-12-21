@@ -3,7 +3,7 @@
 # After editing this file (or config/participants.csv), regenerate the files the
 # pipeline actually reads, then rerun from stage 01:
 #
-#   vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/make_configs.py
+#   vt_pipeline/.venv/bin/python vt_pipeline/scripts/make_configs.py
 #
 # make_configs.py writes:
 #   config/nuisance.json, config/base.json, config/promises.json
@@ -15,7 +15,7 @@
 # config/inputs/movie_segments.csv (the 14-clip stimulus grid) is not generated:
 # it describes the movies, not the cohort, so it does not change with cohort size.
 #
-# Paths are relative to the vt_clip_pipeline/ folder. ${run_root},
+# Paths are relative to the vt_pipeline/ folder. ${run_root},
 # ${derivatives_root} and ${events_root} are filled in by stage 01.
 # The values below reproduce the original frozen analysis.
 

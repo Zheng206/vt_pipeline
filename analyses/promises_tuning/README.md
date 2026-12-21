@@ -5,9 +5,9 @@
 Rebuild a read-only view of the saved validation results:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/sensitivity.py report \
-  --output-dir vt_clip_pipeline/outputs/cohort80_promises_sensitivity_v3
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/sensitivity.py report \
+  --output-dir vt_pipeline/outputs/cohort80_promises_sensitivity_v3
 ```
 
 This writes **`report_gains.html`**, preserving `report.html`, selections, model
@@ -34,11 +34,11 @@ Only lightweight synthetic tests were run during implementation.
 
 ## Three separate commands
 
-From the directory containing `vt_clip_pipeline/`, first extend fixed-κ fitting:
+From the directory containing `vt_pipeline/`, first extend fixed-κ fitting:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/sensitivity.py convergence
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/sensitivity.py convergence
 ```
 
 This uses **κ=0.001, scaling=False, a total cap of 60**, and the original
@@ -51,8 +51,8 @@ responses or performance tables.
 Then compare the scaling convention at the same fixed κ:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/sensitivity.py scaling
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/sensitivity.py scaling
 ```
 
 This reuses the False-mode result and fits `scaling=True` on identical reference
@@ -66,8 +66,8 @@ block downstream analysis.
 Finally, **optionally** tune κ independently within each scaling convention:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/sensitivity.py tune
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/sensitivity.py tune
 ```
 
 The exact grid is **[0, 0.0001, 0.0003, 0.001, 0.003, 0.01]**. Each new
@@ -179,8 +179,8 @@ support varies. Per-iteration and session timing is retained.
 Rebuild only the HTML without arrays or fitting:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/sensitivity.py report
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/sensitivity.py report
 ```
 
 A `needs_attention` calibration status returns a nonzero exit code but saves the
@@ -208,11 +208,11 @@ reference cross-validation runs unless you explicitly request `reference-cv`.
 
 ## A. Diagnose convergence
 
-From the directory containing `vt_clip_pipeline/`:
+From the directory containing `vt_pipeline/`:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/run.py diagnose
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/run.py diagnose
 ```
 
 Defaults come from [config/efficient_cohort80_qc_v1.json](config/efficient_cohort80_qc_v1.json):
@@ -259,8 +259,8 @@ requires verified convergence in both hemispheres and matching settings/data.
 Only after diagnosis is verified:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/run.py validation-tune
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/run.py validation-tune
 ```
 
 The modest default grid is `[0, 0.0003, 0.001, 0.003, 0.01]`, configurable before
@@ -310,7 +310,7 @@ With the default grid, diagnosis needs **2 reference fits**, optional tuning
 
 Both commands accept `--config /path/to/settings.json` and
 `--output-dir /path/to/new/experiment`. Config `source_run` is relative to
-`vt_clip_pipeline/`; command-line paths are relative to your shell. Existing
+`vt_pipeline/`; command-line paths are relative to your shell. Existing
 results are protected unless you explicitly use `--overwrite`. A new diagnosis
 invalidates only its own previous validation-tuning summaries. Historical source
 runs, previous `cohort80_promises_tuning_v1` results, other workflows and final-test
@@ -320,8 +320,8 @@ the optimizer, source, participants or hemispheres requires a matching diagnosis
 Rebuild the convergence HTML from compact files only:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B \
-  vt_clip_pipeline/analyses/promises_tuning/scripts/run.py report
+vt_pipeline/.venv/bin/python -B \
+  vt_pipeline/analyses/promises_tuning/scripts/run.py report
 ```
 
 Fits/candidates run serially. Native BLAS threading depends on the installed
@@ -343,8 +343,8 @@ Neither is part of the two-step default workflow above.
 ```bash
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
 MPLCONFIGDIR=/tmp/vtclip-matplotlib-cache \
-vt_clip_pipeline/.venv/bin/python -B -m unittest discover \
-  -s vt_clip_pipeline/analyses/promises_tuning/tests -v
+vt_pipeline/.venv/bin/python -B -m unittest discover \
+  -s vt_pipeline/analyses/promises_tuning/tests -v
 ```
 
 Tests cover original numerical behavior/orthogonality/objective, timing fields,

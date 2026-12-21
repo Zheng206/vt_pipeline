@@ -13,7 +13,7 @@ checks stage 01 uses (slower, but catches TR/row-count/event problems).
 unless you also set --max-fd-mean).
 
 Example on the cluster:
-  vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/find_participants.py \\
+  vt_pipeline/.venv/bin/python vt_pipeline/scripts/find_participants.py \\
       --derivatives-root /dcs07/smart/data/SpatialTopology/ds005256-fmriprep \\
       --events-root /path/to/raw/ds005256 \\
       --mriqc /dcs07/smart/data/SpatialTopology/ds005256-mriqc/group_bold.tsv --deep

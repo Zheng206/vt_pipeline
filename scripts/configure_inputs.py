@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write config/inputs.local.json: where your fMRIPrep and events folders are.
 
-Relative paths are taken relative to the vt_clip_pipeline/ folder. Running it
+Relative paths are taken relative to the vt_pipeline/ folder. Running it
 again overwrites the file. It never downloads or processes data."""
 import argparse
 from vtclip.runtime import path, interpreter_path, write_json

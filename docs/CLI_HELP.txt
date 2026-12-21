@@ -224,7 +224,7 @@ usage: configure_inputs.py [-h] --derivatives-root DERIVATIVES_ROOT
                            [--output OUTPUT]
 
 Write config/inputs.local.json: where your fMRIPrep and events folders are.
-Relative paths are taken relative to the vt_clip_pipeline/ folder. Running it
+Relative paths are taken relative to the vt_pipeline/ folder. Running it
 again overwrites the file. It never downloads or processes data.
 
 options:
@@ -256,7 +256,7 @@ Uses only the Python standard library (Python 3.11+ for tomllib).
 
 options:
   -h, --help     show this help message and exit
-  --study STUDY  settings file (relative to vt_clip_pipeline/)
+  --study STUDY  settings file (relative to vt_pipeline/)
 
 ===== scripts/make_split.py --help
 usage: make_split.py [-h] --candidates CANDIDATES --n-reference N_REFERENCE
@@ -317,7 +317,7 @@ checks stage 01 uses (slower, but catches TR/row-count/event problems).
 unless you also set --max-fd-mean).
 
 Example on the cluster:
-  vt_clip_pipeline/.venv/bin/python vt_clip_pipeline/scripts/find_participants.py \
+  vt_pipeline/.venv/bin/python vt_pipeline/scripts/find_participants.py \
       --derivatives-root /dcs07/smart/data/SpatialTopology/ds005256-fmriprep \
       --events-root /path/to/raw/ds005256 \
       --mriqc /dcs07/smart/data/SpatialTopology/ds005256-mriqc/group_bold.tsv --deep

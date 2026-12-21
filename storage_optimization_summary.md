@@ -115,8 +115,8 @@ Already-pruned maps are not restored or presumed disposable.
 From the project directory, audit or inspect cleanup suggestions (both read-only):
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B vt_clip_pipeline/scripts/storage.py audit
-vt_clip_pipeline/.venv/bin/python -B vt_clip_pipeline/scripts/storage.py cleanup
+vt_pipeline/.venv/bin/python -B vt_pipeline/scripts/storage.py audit
+vt_pipeline/.venv/bin/python -B vt_pipeline/scripts/storage.py cleanup
 ```
 
 Add `--json` for a machine-readable inventory/candidate list. Cleanup has no
@@ -131,7 +131,7 @@ configuration (the same scientific defaults):
 
 ```bash
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-vt_clip_pipeline/.venv/bin/python -B vt_clip_pipeline/scripts/pipeline.py \
+vt_pipeline/.venv/bin/python -B vt_pipeline/scripts/pipeline.py \
   run-all --run storage_optimized --fraction all
 ```
 
@@ -139,7 +139,7 @@ An individual stage remains independently runnable. To request former extra
 report formats/embedded images and standard uncompressed NPZ:
 
 ```bash
-vt_clip_pipeline/.venv/bin/python -B vt_clip_pipeline/scripts/07_report.py \
+vt_pipeline/.venv/bin/python -B vt_pipeline/scripts/07_report.py \
   --run storage_optimized --fraction all \
   --storage-config config/storage_compatibility.json
 ```

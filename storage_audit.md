@@ -1,6 +1,6 @@
 # Storage audit — phase 1, before storage changes
 
-Inventory: 2026-11-21. Read-only stat scan of `vt_clip_pipeline/`; ZIP central directories inspected without loading imaging responses. External input data and symlink targets are excluded. Environments are included in totals but are not cleanup targets. No historical results were rewritten.
+Inventory: 2026-11-21. Read-only stat scan of `vt_pipeline/`; ZIP central directories inspected without loading imaging responses. External input data and symlink targets are excluded. Environments are included in totals but are not cleanup targets. No historical results were rewritten.
 
 - Logical file sizes: 79,217,933,745 bytes (73.777 GiB).
 - Unique-inode file sizes: 51,615,625,749 bytes (48.071 GiB).

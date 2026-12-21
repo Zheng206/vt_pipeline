@@ -64,7 +64,7 @@ def read_participants(path):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--study", default="config/study.toml", help="settings file (relative to vt_clip_pipeline/)")
+    p.add_argument("--study", default="config/study.toml", help="settings file (relative to vt_pipeline/)")
     args = p.parse_args()
     study_path = (ROOT / args.study) if not Path(args.study).is_absolute() else Path(args.study)
     s = tomllib.loads(study_path.read_text())

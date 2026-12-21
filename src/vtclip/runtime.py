@@ -13,7 +13,7 @@ import re
 import shutil
 import sys
 
-# The bundle folder (vt_clip_pipeline/): src/vtclip/runtime.py -> parents[2].
+# The bundle folder (vt_pipeline/): src/vtclip/runtime.py -> parents[2].
 ROOT = Path(__file__).resolve().parents[2]
 
 
